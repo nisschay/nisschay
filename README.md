@@ -9,7 +9,7 @@
 <a href="https://finance-dashboard-indol-mu.vercel.app/demo"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/finance-narrow-dark.svg"><source media="(max-width: 600px)" srcset="assets/finance-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/finance-wide-dark.svg"><img src="assets/finance-wide-light.svg" width="100%" alt="Finance Dashboard. Track income and expenses, export records and manage team access. Try the demo."></picture></a>
 </p>
 
-<sub>React · Next.js · FastAPI · PostgreSQL &nbsp;/&nbsp; PES University '27 &nbsp;/&nbsp; [LinkedIn](https://www.linkedin.com/in/nisschay-khandelwal-936226192/) · [Email](mailto:nisschaykhandelwal@gmail.com)</sub>
+<sub>React · Next.js · FastAPI · PostgreSQL &nbsp;/&nbsp; PES University '27<br>[LinkedIn](https://www.linkedin.com/in/nisschay-khandelwal-936226192/) · [Email](mailto:nisschaykhandelwal@gmail.com)</sub>
 
 <p>
 <a href="https://github.com/nisschay/Shot-Map-Projection"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nisschay/nisschay/output/pitch-narrow-dark.svg"><source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/nisschay/nisschay/output/pitch-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nisschay/nisschay/output/pitch-dark.svg"><img src="https://raw.githubusercontent.com/nisschay/nisschay/output/pitch-light.svg" width="100%" alt="My GitHub contributions drawn as a football pitch. A ball is passed between the busiest days and ends up in the goal."></picture></a>
