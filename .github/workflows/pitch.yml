@@ -1,0 +1,42 @@
+name: Draw the pitch
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [build.py, pitch.py, .github/workflows/pitch.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw the last year of contributions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -f login="$GITHUB_REPOSITORY_OWNER" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    totalContributions
+                    weeks { contributionDays { weekday contributionCount contributionLevel } }
+                  }
+                }
+              }
+            }' > calendar.json
+          python3 pitch.py calendar.json output
+      # One commit on its own branch, so main keeps a clean history.
+      - name: Publish
+        working-directory: output
+        run: |
+          git init --quiet --initial-branch output
+          git add .
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit --quiet --message "Draw the pitch"
+          git push --force --quiet "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" output

@@ -10,7 +10,7 @@
 <a href="https://github.com/nisschay/finance-dashboard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/finance-dark.svg"><img src="assets/finance-light.svg" width="410" alt="Finance Dashboard: shared finance records where each role sees and changes only what it should. Next.js, FastAPI, PostgreSQL, Firebase."></picture></a>
 </p>
 
-**Open the apps:** [LabTrail](https://health-app-lovat-eta.vercel.app/) · [RAG Education System demo](https://rag-education-system.vercel.app/demo) · [Finance Dashboard demo](https://finance-dashboard-indol-mu.vercel.app/demo)
+**Try them, no sign-up needed:** [LabTrail](https://health-app-lovat-eta.vercel.app/demo) · [RAG Education System](https://rag-education-system.vercel.app/demo) · [Finance Dashboard](https://finance-dashboard-indol-mu.vercel.app/demo)
 
 ### Experience
 
@@ -21,6 +21,12 @@ Backend, Android and AI features, plus the evaluations and developer tools behin
 **Software Engineering Intern, Lazy Monk Labs** · December 2025 to May 2026<br>
 Helped launch an early-stage AI product, working across its frontend, backend and LLM pipeline.<br>
 <sub>React · TypeScript · FastAPI · Supabase · ChromaDB</sub>
+
+### Off the clock
+
+<a href="https://github.com/nisschay/Shot-Map-Projection"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nisschay/nisschay/output/pitch-dark.svg"><img src="https://raw.githubusercontent.com/nisschay/nisschay/output/pitch-light.svg" width="824" alt="My contributions over the last year drawn as a football pitch. A ball is passed between the busiest days and ends up in the goal."></picture></a>
+
+I also draw [football shot maps](https://github.com/nisschay/Shot-Map-Projection).
 
 ### Contact
 
