@@ -96,7 +96,7 @@ def rag(c):
     a += f'<path class="f" d="M152 86C178 86 178 82 200 82" fill="none" stroke="{c["mint"]}" stroke-width="2.500" stroke-dasharray="5 5" stroke-linecap="round"/>'
     a += f'<rect x="206" y="28" width="150" height="30" rx="10" fill="{c["mint"]}"/>{text(219, 48, "Explain this chapter", 13, "#06281a" if c is DARK else "#fff", 650)}'
     a += f'<rect x="206" y="68" width="178" height="70" rx="10" fill="{c["bg"]}" stroke="{c["line"]}"/><rect x="220" y="83" width="146" height="6" rx="3" fill="{c["line"]}"/><rect x="220" y="97" width="118" height="6" rx="3" fill="{c["line"]}"/>{text(220, 126, "From your notes", 12.5, c["mint"], 650)}'
-    return card(c, "RAG Education System", ["Upload your course files and study with a", "tutor that answers from them."], "React, FastAPI, ChromaDB, Gemini", c["mint"], a,
+    return card(c, "RAG Education System", ["Upload your course files and study with a", "tutor that shows its sources."], "React, FastAPI, PostgreSQL, Gemini", c["mint"], a,
                 ".f{animation:f 1.4s linear infinite}@keyframes f{to{stroke-dashoffset:-20}}")
 
 
