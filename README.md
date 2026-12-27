@@ -1,33 +1,40 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="824" alt="Nisschay Khandelwal, full stack engineer. Interface to database, with AI in between. AI Engineering Intern at Seekho. Computer Science at PES University, class of 2027.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/intro-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/intro-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/intro-wide-dark.svg">
+  <img src="assets/intro-wide-light.svg" width="100%" alt="Nisschay Khandelwal, Bengaluru. Full stack engineer. AI intern at Seekho. I build tools for studying, writing code and making sense of lab reports.">
 </picture>
 
-<p>
-<a href="https://github.com/nisschay/Health_app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/labtrail-dark.svg"><img src="assets/labtrail-light.svg" width="410" alt="LabTrail: turns scattered lab report PDFs into one health timeline, and answers questions about it. Next.js, FastAPI, PostgreSQL, Gemini."></picture></a>
-<a href="https://github.com/nisschay/codebase-learning"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/learncode-dark.svg"><img src="assets/learncode-light.svg" width="410" alt="learn-code: an agent skill that teaches you the codebase you work in, with real bugs as practice. Node.js, Claude Code, Codex."></picture></a>
-<a href="https://github.com/nisschay/rag-Education-system"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/rag-dark.svg"><img src="assets/rag-light.svg" width="410" alt="RAG Education System: upload your course files and study with a tutor that shows its sources. React, FastAPI, PostgreSQL, Gemini."></picture></a>
-<a href="https://github.com/nisschay/finance-dashboard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/finance-dark.svg"><img src="assets/finance-light.svg" width="410" alt="Finance Dashboard: shared finance records where each role sees and changes only what it should. Next.js, FastAPI, PostgreSQL, Firebase."></picture></a>
-</p>
+<a href="https://health-app-lovat-eta.vercel.app/demo"><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/labtrail-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/labtrail-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/labtrail-wide-dark.svg">
+  <img src="assets/labtrail-wide-light.svg" width="100%" alt="LabTrail, the featured project. Turn a folder of lab reports into one timeline. Track changes and ask questions about your results. Try the demo.">
+</picture></a>
+<a href="https://github.com/nisschay/codebase-learning"><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/learncode-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/learncode-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/learncode-wide-dark.svg">
+  <img src="assets/learncode-wide-light.svg" width="100%" alt="learn-code. Practice debugging with real issues from your own codebase.">
+</picture></a>
+<a href="https://rag-education-system.vercel.app/demo"><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/rag-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/rag-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/rag-wide-dark.svg">
+  <img src="assets/rag-wide-light.svg" width="100%" alt="RAG Education System. Ask a question and jump to the page in your notes that answers it. Try the demo.">
+</picture></a>
+<a href="https://finance-dashboard-indol-mu.vercel.app/demo"><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/finance-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/finance-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/finance-wide-dark.svg">
+  <img src="assets/finance-wide-light.svg" width="100%" alt="Finance Dashboard. Track income and expenses, export records and manage team access. Try the demo.">
+</picture></a>
 
-**Try them, no sign-up needed:** [LabTrail](https://health-app-lovat-eta.vercel.app/demo) · [RAG Education System](https://rag-education-system.vercel.app/demo) · [Finance Dashboard](https://finance-dashboard-indol-mu.vercel.app/demo)
+<sub>React · Next.js · FastAPI · PostgreSQL &nbsp;/&nbsp; PES University '27 &nbsp;/&nbsp; [LinkedIn](https://www.linkedin.com/in/nisschay-khandelwal-936226192/) · [Email](mailto:nisschaykhandelwal@gmail.com)</sub>
 
-### Experience
-
-**AI Engineering Intern, Seekho** · June 2026 to present<br>
-Backend, Android and AI features, plus the evaluations and developer tools behind them.<br>
-<sub>Python · Kotlin · Django · FastAPI · PostgreSQL · AWS</sub>
-
-**Software Engineering Intern, Lazy Monk Labs** · December 2025 to May 2026<br>
-Helped launch an early-stage AI product, working across its frontend, backend and LLM pipeline.<br>
-<sub>React · TypeScript · FastAPI · Supabase · ChromaDB</sub>
-
-### Off the clock
-
-<a href="https://github.com/nisschay/Shot-Map-Projection"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nisschay/nisschay/output/pitch-dark.svg"><img src="https://raw.githubusercontent.com/nisschay/nisschay/output/pitch-light.svg" width="824" alt="My contributions over the last year drawn as a football pitch. A ball is passed between the busiest days and ends up in the goal."></picture></a>
-
-I also draw [football shot maps](https://github.com/nisschay/Shot-Map-Projection).
-
-### Contact
-
-[LinkedIn](https://www.linkedin.com/in/nisschay-khandelwal-936226192/) · [nisschaykhandelwal@gmail.com](mailto:nisschaykhandelwal@gmail.com)
+<a href="https://github.com/nisschay/Shot-Map-Projection"><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nisschay/nisschay/output/pitch-narrow-dark.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/nisschay/nisschay/output/pitch-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nisschay/nisschay/output/pitch-dark.svg">
+  <img src="https://raw.githubusercontent.com/nisschay/nisschay/output/pitch-light.svg" width="100%" alt="My GitHub contributions drawn as a football pitch. A ball is passed between the busiest days and ends up in the goal.">
+</picture></a>

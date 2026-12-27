@@ -7,11 +7,13 @@ import json
 import sys
 from pathlib import Path
 
-from build import DARK, LIGHT, frame, text
+from build import DARK, LIGHT, svg, text
 
 STEP, CELL = 13.8, 11.6
 LEFT, TOP = 34, 74
 PASSES = 11
+# The whole year is too small to read on a phone, so the narrow layout shows its last part.
+NARROW_WEEKS = 26
 SECONDS = 11
 # Moments in the loop, in percent.
 KICK_OFF, SHOT, GOAL, RESTART = 4, 72, 76, 96
@@ -22,11 +24,11 @@ def centre(week, day):
     return LEFT + week * STEP + CELL / 2, TOP + day["weekday"] * STEP + CELL / 2
 
 
-def busiest(weeks):
-    """The busiest day in each of PASSES equal stretches, skipping stretches with none."""
+def busiest(weeks, passes):
+    """The busiest day in each of that many equal stretches, skipping stretches with none."""
     found = []
-    for part in range(PASSES):
-        start, end = part * len(weeks) // PASSES, (part + 1) * len(weeks) // PASSES
+    for part in range(passes):
+        start, end = part * len(weeks) // passes, (part + 1) * len(weeks) // passes
         days = [(day["contributionCount"], index, day) for index in range(start, end) for day in weeks[index]["contributionDays"]]
         count, index, day = max(days, key=lambda item: item[0])
         if count:
@@ -34,8 +36,9 @@ def busiest(weeks):
     return found
 
 
-def draw(c, calendar):
-    weeks = calendar["weeks"]
+def draw(c, calendar, narrow):
+    weeks = calendar["weeks"][-NARROW_WEEKS:] if narrow else calendar["weeks"]
+    period = "half year" if narrow else "year"
     right, bottom = LEFT + len(weeks) * STEP - 2, TOP + 7 * STEP - 2
     middle, half = (TOP + bottom) / 2, (LEFT + right) / 2
     goal_x, net_x = right + 16, right + 62
@@ -61,7 +64,7 @@ def draw(c, calendar):
 <path d="M{goal_x} {middle - 31}V{middle + 31}" stroke="{c['ink']}" stroke-width="3.5" stroke-linecap="round"/>'''
 
     # Starts on the centre spot when there is nothing to pass between.
-    stops = busiest(weeks) or [(half, middle)]
+    stops = busiest(weeks, PASSES // 2 + 1 if narrow else PASSES) or [(half, middle)]
     times = [KICK_OFF + (SHOT - KICK_OFF) * i / max(len(stops) - 1, 1) for i in range(len(stops))]
     points, moments = [*stops, (net_x - 20, middle + 6)], [*times, GOAL]
 
@@ -94,14 +97,18 @@ def draw(c, calendar):
         f'<circle cx="{x:.1f}" cy="{y:.1f}" r="15" opacity="0" style="animation-delay:{moment * SECONDS / 100:.2f}s"/>'
         for (x, y), moment in zip(stops, times)
     )
-    count = f'{calendar["totalContributions"]:,} contributions'
-    body = f'''{text(LEFT - 8, 44, "My year on GitHub, as a football match", 21, c["ink"], 700, 'letter-spacing="-.5"')}
-<g class="count">{text(818, 44, count, 16, c["soft"], 500, 'text-anchor="end"')}</g><g class="scored">{text(818, 45, "Goal!", 24, c["coral"], 750, 'text-anchor="end" letter-spacing="-.5"')}</g>
+    made = sum(day["contributionCount"] for column in weeks for day in column["contributionDays"])
+    count = f"{made if narrow else calendar['totalContributions']:,} contributions"
+    edge = round(net_x - 6)
+    body = f'''{text(LEFT - 8, 44, "My half year as a match" if narrow else "My year on GitHub, as a football match", 21, c["ink"], 700, 'letter-spacing="-.5"')}
+<g class="count">{text(edge, 44, count, 16, c["soft"], 500, 'text-anchor="end"')}</g><g class="scored">{text(edge, 45, "Goal!", 24, c["coral"], 750, 'text-anchor="end" letter-spacing="-.5"')}</g>
 {pitch}{cells}{goal}
 <path class="trail" d="{path}" fill="none" stroke="{c['coral']}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="players" fill="none" stroke="{c['coral']}" stroke-width="2">{players}</g>
 <g class="ball"><circle r="8" fill="#fff" stroke="#171a21" stroke-width="1.5"/><path d="M0-3.4L3.2-1 2 2.8H-2L-3.2-1Z" fill="#171a21"/><path d="M0-3.4V-7.500M3.2-1L7.1-2.300M2 2.800L4.400 6M-2 2.800L-4.400 6M-3.2-1L-7.1-2.300" stroke="#171a21" stroke-width="1.2"/></g>'''
-    return frame(846, round(bottom + 32), c, f"My year on GitHub as a football match: {count}.", body, css)
+    w, h = edge + LEFT - 8, round(bottom + 30)
+    card = f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="15" fill="{c["bg"]}" stroke="{c["edge"]}"/>'
+    return svg(w, h, f"My last {period} on GitHub as a football match: {count}.", card + body, css)
 
 
 if __name__ == "__main__":
@@ -109,4 +116,5 @@ if __name__ == "__main__":
     data = json.loads(source.read_text())["data"]["user"]["contributionsCollection"]["contributionCalendar"]
     folder.mkdir(parents=True, exist_ok=True)
     for theme, colors in (("dark", DARK), ("light", LIGHT)):
-        (folder / f"pitch-{theme}.svg").write_text(draw(colors, data))
+        (folder / f"pitch-{theme}.svg").write_text(draw(colors, data, narrow=False))
+        (folder / f"pitch-narrow-{theme}.svg").write_text(draw(colors, data, narrow=True))
